@@ -1,0 +1,3 @@
+#!/bin/bash
+# briefing — put new video notes into Gmail drafts for the morning voice briefing.
+exec "${VIDNOTE_HOME:-$HOME/.claude/video-notes}/briefing.sh" "$@"

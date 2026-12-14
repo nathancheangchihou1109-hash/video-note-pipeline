@@ -1,0 +1,18 @@
+# Personal settings and secrets
+config.sh
+
+# Runtime state, logs and queues (created in the install folder)
+*.log
+*.state
+*.bak*
+pending*.txt
+failed-links*.txt
+requeue.txt
+retry-*.txt
+briefed-ids.txt
+.lock.d/
+.briefing.lock.d/
+.briefing-work/
+.marker.*
+.run_out.*
+.DS_Store

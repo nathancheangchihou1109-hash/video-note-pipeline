@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Polls the ntfy topic every 2 minutes. __HOME__ is replaced at install time. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.videonotes</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__HOME__/.claude/video-notes/process_queue.sh</string>
+  </array>
+  <key>StartInterval</key><integer>120</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>__HOME__/.claude/video-notes/launchd.out.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/.claude/video-notes/launchd.err.log</string>
+  <key>ProcessType</key><string>Background</string>
+</dict>
+</plist>

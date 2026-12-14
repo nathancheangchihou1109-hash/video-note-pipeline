@@ -1,0 +1,39 @@
+#!/bin/bash
+# vidnote — queue a video link for the Obsidian note pipeline, from the Mac.
+#
+#   vidnote                 # uses whatever is on your clipboard
+#   vidnote "<url or text>" # uses the argument
+#
+# Accepts messy share text (Douyin/Xiaohongshu blobs) and pulls the URL out.
+# Publishes to the same private ntfy topic the iPhone shortcut uses, then kicks
+# the watcher immediately so you don't wait for the next 2-minute poll.
+
+set -uo pipefail
+
+BASE="${VIDNOTE_HOME:-$HOME/.claude/video-notes}"
+# shellcheck source=/dev/null
+source "$BASE/config.sh" || { echo "missing $BASE/config.sh (copy config.example.sh)" >&2; exit 1; }
+WATCHER="$BASE/process_queue.sh"
+
+raw="${1:-$(pbpaste)}"
+url="$(printf '%s' "$raw" | grep -oE 'https?://[^[:space:]]+' | head -1)"
+
+if [ -z "$url" ]; then
+  echo "vidnote: no URL found in argument or clipboard." >&2
+  exit 1
+fi
+
+if curl -s --max-time 20 -H "Content-Type: application/json" \
+     -d "{\"topic\":\"${TOPIC}\",\"message\":\"${url}\"}" \
+     "https://ntfy.sh" >/dev/null; then
+  echo "Queued: $url"
+else
+  echo "vidnote: failed to reach ntfy.sh" >&2
+  exit 1
+fi
+
+# Trigger the watcher now (background) rather than waiting for the next poll.
+if [ -x "$WATCHER" ]; then
+  ( sleep 2; nohup "$WATCHER" >/dev/null 2>&1 & ) >/dev/null 2>&1
+  echo "Processing started — the note + Canvas will appear in your vault shortly."
+fi

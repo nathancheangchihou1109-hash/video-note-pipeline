@@ -1,0 +1,17 @@
+Read the subtitles/transcript of this video, link:(__URL__)
+Extract the core knowledge points from the video and organize them into a well-structured markdown-format Obsidian knowledge note — including wikilinks, callouts, and frontmatter. Then, based on the knowledge points in the note, generate a visual Obsidian Canvas file. Save both the generated knowledge note and the Canvas file to the root directory of the Obsidian vault. Write the knowledge note and Canvas file in Chinese, and English
+
+---
+IMPORTANT — this is an unattended, single-run automated job. There is no human to answer questions and no follow-up turn:
+- Do ALL work synchronously within this single run. Never defer anything to a background process and then end — if you start audio transcription (e.g. Whisper because the video has no captions), you MUST wait for it to fully finish in this same run before continuing.
+- ABSOLUTELY FORBIDDEN: running anything in the background and ending your turn to "wait" for it. Do not use background tasks, `&`, `nohup`, or any "I'll continue when it notifies me" pattern. There is NO later turn — your turn ending IS the end of the job. Every command must run to completion in the foreground, blocking until done, even if it takes many minutes.
+- Never end your turn with a message like "transcription is running in the background" or "I'll wait for the background task". If you catch yourself about to do that, instead run the command in the foreground and wait for it.
+- Do not ask the user any questions or present options. Decide and proceed.
+- You MUST finish by actually writing BOTH files (the knowledge note .md and the .canvas file) to the vault root before ending. Ending without both files written is a failure.
+- If you genuinely cannot obtain any transcript at all, still create the note and Canvas from whatever is available (title, description, chapter titles, metadata), and clearly mark in the note's frontmatter that it was built without a full transcript.
+
+Tools available on this machine (all on PATH): yt-dlp, ffmpeg, ffprobe, and the faster-whisper Python package. Recommended approach per link:
+- Try platform captions/subtitles first (fastest, most accurate).
+- If there are no captions, download the audio with yt-dlp and transcribe it with faster-whisper (it needs ffmpeg, which is installed).
+- For login-gated sites (Douyin/抖音, and any other site where yt-dlp reports it needs cookies), add `--cookies-from-browser chrome` to the yt-dlp command — the user is logged into these sites in Chrome. Example: `yt-dlp --cookies-from-browser chrome -f bestaudio -o audio.%(ext)s "<URL>"`.
+- Works today: YouTube (captioned = fast; no-caption = slower via Whisper), Xiaohongshu/小红书, Douyin/抖音 (with Chrome cookies).
